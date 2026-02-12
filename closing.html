@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Closing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="closing-page">
+
+<div id="love-rain"></div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<div class="center-box">
+  <h2>
+  aku mungkin ga selalu sempurna, tapi aku akan terus berusaha jadi pasangan yang lebih baik buat kamu.
+  </h2>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+const music = document.getElementById("music");
+
+// ambil posisi terakhir musik
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+  music.currentTime = savedTime;
+}
+
+// jalankan musik saat halaman sudah siap
+window.addEventListener("load", () => {
+  music.play().catch(() => {});
+});
+
+// simpan detik musik terus berjalan
+setInterval(() => {
+  localStorage.setItem("musicTime", music.currentTime);
+}, 1000);
+</script>
+
+</body>
+</html>
